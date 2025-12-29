@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Wonders of Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nature-green': '#2F5233',
+                        'forest-black': '#0A0F0D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 flex items-center justify-center min-h-screen relative overflow-hidden">
+
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 z-0">
+        <img src="assets/images/hero_bg.png" class="w-full h-full object-cover opacity-20 blur-sm" alt="Background">
+    </div>
+
+    <div class="relative z-10 w-full max-w-md bg-white p-8 rounded-3xl shadow-2xl mx-4">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <a href="index.html"
+                class="inline-flex items-center gap-2 text-2xl font-bold text-black tracking-tight cursor-pointer hover:opacity-80 transition-opacity">
+                <span class="text-3xl">🌿</span> Wonders of Lanka
+            </a>
+            <h2 class="text-2xl font-bold text-gray-900 mt-6">Welcome Back</h2>
+            <p class="text-gray-500 text-sm mt-2">Sign in to manage your bookings</p>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-5" onsubmit="handleEmailLogin(event)">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <input type="email" id="email" required
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 outline-none transition-all bg-gray-50 focus:bg-white"
+                    placeholder="you@example.com">
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="block text-sm font-medium text-gray-700">Password</label>
+                    <a href="forgot-password.html" class="text-sm font-medium text-nature-green hover:underline">Forgot
+                        Password?</a>
+                </div>
+                <div class="relative">
+                    <input type="password" id="password" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 outline-none transition-all bg-gray-50 focus:bg-white"
+                        placeholder="••••••••">
+                    <button type="button" onclick="togglePasswordVisibility('password')"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center">
+                <input id="remember-me" type="checkbox"
+                    class="h-4 w-4 text-black focus:ring-black border-gray-300 rounded">
+                <label for="remember-me" class="ml-2 block text-sm text-gray-900">Remember me</label>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-black text-white py-3.5 rounded-xl font-bold text-lg hover:bg-gray-800 transform hover:scale-[1.02] transition-all shadow-lg">
+                Sign In
+            </button>
+        </form>
+
+        <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-200"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-white text-gray-500">Or continue with</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <button onclick="googleLogin()"
+                class="flex items-center justify-center gap-2 px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors bg-white">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5"
+                    alt="Google">
+                <span class="font-medium text-gray-700">Google</span>
+            </button>
+            <button onclick="facebookLogin()"
+                class="flex items-center justify-center gap-2 px-4 py-3 border border-gray-200 rounded-xl hover:bg-[#1877F2]/5 transition-colors bg-white group">
+                <svg class="w-5 h-5 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                <span class="font-medium text-gray-700 group-hover:text-[#1877F2]">Facebook</span>
+            </button>
+        </div>
+
+        <p class="text-center mt-8 text-sm text-gray-600">
+            Don't have an account?
+            <a href="signup.html" class="font-semibold text-nature-green hover:underline">Sign up for free</a>
+        </p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        function togglePasswordVisibility(id) {
+            const input = document.getElementById(id);
+            if (input.type === 'password') input.type = 'text';
+            else input.type = 'password';
+        }
+
+        function handleEmailLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    window.location.href = 'index.html';
+                })
+                .catch((error) => {
+                    alert(error.message);
+                });
+        }
+    </script>
+</body>
+
+</html>

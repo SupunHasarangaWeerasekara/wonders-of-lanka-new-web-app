@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations - Wonders of Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nature-green': '#2F5233',
+                        'forest-black': '#0A0F0D',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-white text-gray-900">
+    <div id="header-placeholder"></div>
+
+    <!-- Header Section -->
+    <div class="relative bg-black py-32">
+        <div class="absolute inset-0 overflow-hidden">
+            <img src="assets/images/cover.jpg" class="w-full h-full object-cover opacity-40" alt="Safari Background">
+        </div>
+        <div class="relative max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold text-white mb-4">Our Safari Destinations</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Explore the most breathtaking national parks in Sri
+                Lanka. From the Great Gathering to lush evergreen forests.</p>
+        </div>
+    </div>
+
+    <!-- Locations List -->
+    <div class="max-w-7xl mx-auto px-6 py-20 space-y-32">
+
+        <!-- Minneriya -->
+        <div id="minneriya" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 relative group">
+                <div
+                    class="absolute -inset-4 bg-green-100 rounded-3xl transform -rotate-2 transition-transform group-hover:rotate-0">
+                </div>
+                <img src="assets/images/minneriya.png"
+                    class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover transform transition-transform group-hover:scale-[1.02]"
+                    alt="Minneriya National Park">
+            </div>
+            <div class="order-1 lg:order-2">
+                <span class="text-green-700 font-bold tracking-wider text-sm uppercase">Famous for 'The
+                    Gathering'</span>
+                <h2 class="text-4xl font-bold mt-2 mb-6">Minneriya National Park</h2>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    Located in the North Central Province of Sri Lanka, Minneriya National Park is a sanctuary for
+                    elephants and a variety of other wildlife. The park is most famous for "The Gathering," a
+                    spectacular event where hundreds of Asian elephants converge around the Minneriya Tank during the
+                    dry season (July to October) to graze on the fresh grass and bathe in the water.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="border-l-4 border-green-600 pl-4">
+                        <h4 class="font-bold">Best Time</h4>
+                        <p class="text-sm text-gray-500">May to October</p>
+                    </div>
+                    <div class="border-l-4 border-green-600 pl-4">
+                        <h4 class="font-bold">Key Animals</h4>
+                        <p class="text-sm text-gray-500">Elephants, Leopards, Sloth Bears</p>
+                    </div>
+                </div>
+                <button onclick="openBooking()"
+                    class="bg-black text-white px-8 py-3 rounded-full hover:bg-gray-800 transition-colors">Book
+                    Minneriya Safari</button>
+            </div>
+        </div>
+
+        <!-- Kaudulla -->
+        <div id="kaudulla" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-1">
+                <span class="text-green-700 font-bold tracking-wider text-sm uppercase">Birdwatcher's Paradise</span>
+                <h2 class="text-4xl font-bold mt-2 mb-6">Kaudulla National Park</h2>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    Historically an important water storage system, Kaudulla National Park is now a flourishing
+                    ecosystem connecting the Minneriya and Somawathie National Parks. It offers a crucial corridor for
+                    wildlife movement. The park features a mix of grasslands and riverine forests, making it an
+                    excellent spot for viewing elephants in a more serene setting.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="border-l-4 border-green-600 pl-4">
+                        <h4 class="font-bold">Best Time</h4>
+                        <p class="text-sm text-gray-500">August to December</p>
+                    </div>
+                    <div class="border-l-4 border-green-600 pl-4">
+                        <h4 class="font-bold">Key Animals</h4>
+                        <p class="text-sm text-gray-500">Elephants, Sambar Deer, Eagles</p>
+                    </div>
+                </div>
+                <button onclick="openBooking()"
+                    class="bg-black text-white px-8 py-3 rounded-full hover:bg-gray-800 transition-colors">Book Kaudulla
+                    Safari</button>
+            </div>
+            <div class="order-2 relative group">
+                <div
+                    class="absolute -inset-4 bg-blue-50 rounded-3xl transform rotate-2 transition-transform group-hover:rotate-0">
+                </div>
+                <img src="assets/images/kaudulla.png"
+                    class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover transform transition-transform group-hover:scale-[1.02]"
+                    alt="Kaudulla National Park">
+            </div>
+        </div>
+
+        <!-- Hurulu Eco Park -->
+        <div id="hurulu" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 relative group">
+                <div
+                    class="absolute -inset-4 bg-yellow-50 rounded-3xl transform -rotate-2 transition-transform group-hover:rotate-0">
+                </div>
+                <img src="assets/images/huruluwewaeco park.png"
+                    class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover transform transition-transform group-hover:scale-[1.02]"
+                    alt="Hurulu Eco Park">
+            </div>
+            <div class="order-1 lg:order-2">
+                <span class="text-green-700 font-bold tracking-wider text-sm uppercase">Evergreen Forest</span>
+                <h2 class="text-4xl font-bold mt-2 mb-6">Hurulu wewa Eco Park</h2>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    Hurulu Eco Park typically serves as the primary location for safaris when the water levels are high
+                    in Minneriya and Kaudulla. It is a designated biosphere reserve and consists mainly of dry evergreen
+                    forests. The park is renowned for ensuring elephant sightings throughout the year due to migration
+                    patterns.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="border-l-4 border-green-600 pl-4">
+                        <h4 class="font-bold">Best Time</h4>
+                        <p class="text-sm text-gray-500">December to April</p>
+                    </div>
+                    <div class="border-l-4 border-green-600 pl-4">
+                        <h4 class="font-bold">Key Animals</h4>
+                        <p class="text-sm text-gray-500">Elephants, Peacocks, Jungle Fowl</p>
+                    </div>
+                </div>
+                <button onclick="openBooking()"
+                    class="bg-black text-white px-8 py-3 rounded-full hover:bg-gray-800 transition-colors">Book Hurulu
+                    Wewa
+                    Safari</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
